@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+/*
+  DESIGN SYSTEM — Bites & Co
+  ──────────────────────────────────────────────────────────
+  Palette rationale:
+    · Forest green (#1C3829) → trustworthy, fresh, premium
+      (think Sweetgreen's gravitas, not fast-food green)
+    · Ember red-orange (#E8501A) → appetite, warmth, action
+      (terracotta rather than neon orange — feels hand-crafted)
+    · Amber (#F0A832) → highlights & accents, gold feel
+    · Linen (#F7F4EF) → the canvas; warm off-white signals
+      artisanal quality better than clinical pure white
+  ──────────────────────────────────────────────────────────
+*/
+
+@theme {
+  /* Brand */
+  --color-forest:       #1C3829;
+  --color-forest-mid:   #2D5A3D;
+  --color-forest-light: #4A7C59;
+  --color-forest-pale:  #EBF4EE;
+
+  /* Action — "ember" rather than generic orange */
+  --color-ember:        #E8501A;
+  --color-ember-dark:   #C63F0D;
+  --color-ember-light:  #F07048;
+  --color-ember-pale:   #FEF0EB;
+
+  /* Accent highlight */
+  --color-amber:        #F0A832;
+  --color-amber-light:  #FAD27A;
+  --color-amber-pale:   #FEF7E6;
+
+  /* Surfaces */
+  --color-linen:        #F7F4EF;
+  --color-cream:        #FDFCF8;
+  --color-parchment:    #EDE8DF;
+  --color-border:       #E2DBD0;
+
+  /* Ink — slightly warm black, not cold grey */
+  --color-ink:          #1A1814;
+  --color-ink-2:        #655F58;
+  --color-ink-3:        #9E9890;
+  --color-ink-4:        #D4CEC6;
+
+  /* Semantic */
+  --color-success:      #2D9B6E;
+  --color-success-pale: #E6F5EE;
+  --color-danger:       #C94040;
+  --color-danger-pale:  #FAEAEA;
+
+  /* Typography — purposeful pairing:
+     display (Playfair) = editorial, restaurant personality
+     body (DM Sans)     = clean, readable, app-native        */
+  --font-display: var(--font-playfair, 'Georgia', serif);
+  --font-body:    var(--font-dm-sans, 'Arial', sans-serif);
+}
+
+/* ─── BASE ─────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #F7F4EF;
+  color: #1A1814;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── SCROLLBARS ────────────────────────────────────────── */
+
+.scrollbar-hide            { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+.scrollbar-thin            { scrollbar-width: thin; scrollbar-color: #D4CEC6 transparent; }
+.scrollbar-thin::-webkit-scrollbar       { width: 4px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #D4CEC6; border-radius: 99px; }
+
+/* ─── ANIMATIONS ────────────────────────────────────────── */
+
+/*
+  Easing note: cubic-bezier(0.22, 1, 0.36, 1) is "ease-out-expo" —
+  snappy start, graceful landing. More expressive than ease-out.
+*/
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(110%); }
+  to   { transform: translateX(0);    }
+}
+@keyframes slide-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes pop {
+  0%   { transform: scale(1);    }
+  40%  { transform: scale(1.14); }
+  70%  { transform: scale(0.95); }
+  100% { transform: scale(1);    }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-badge {
+  0%, 100% { transform: scale(1);    }
+  50%       { transform: scale(1.15); }
+}
+
+.animate-fade-up   { animation: fade-up  0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-in   { animation: fade-in  0.3s ease both; }
+.animate-scale-in  { animation: scale-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-slide-up  { animation: slide-in-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-pop       { animation: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.animate-spin-slow { animation: spin-slow 1s linear infinite; }
+.animate-pulse-badge { animation: pulse-badge 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Stagger children into view */
+.stagger > * { opacity: 0; animation: fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stagger > *:nth-child(1)  { animation-delay: 0.04s; }
+.stagger > *:nth-child(2)  { animation-delay: 0.08s; }
+.stagger > *:nth-child(3)  { animation-delay: 0.12s; }
+.stagger > *:nth-child(4)  { animation-delay: 0.16s; }
+.stagger > *:nth-child(5)  { animation-delay: 0.20s; }
+.stagger > *:nth-child(6)  { animation-delay: 0.24s; }
+.stagger > *:nth-child(7)  { animation-delay: 0.28s; }
+.stagger > *:nth-child(8)  { animation-delay: 0.32s; }
+.stagger > *:nth-child(9)  { animation-delay: 0.36s; }
+.stagger > *:nth-child(10) { animation-delay: 0.40s; }
+
+/* ─── FOOD CARD TEXTURES ─────────────────────────────────
+   Each category gets a distinct visual identity. Overlapping
+   radial gradients create depth without needing photos.
+   The dot-grid overlay (applied in JSX) adds tactile texture.
+──────────────────────────────────────────────────────────── */
+
+.card-bg-burgers {
+  background:
+    radial-gradient(ellipse at 25% 25%, #FDE68A 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 75%, #FBBF24 0%, transparent 55%),
+    linear-gradient(150deg, #FFFBEB 0%, #FCD34D 100%);
+}
+.card-bg-pizza {
+  background:
+    radial-gradient(ellipse at 20% 80%, #FECACA 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, #FCA5A5 0%, transparent 55%),
+    linear-gradient(150deg, #FFF5F5 0%, #F87171 100%);
+}
+.card-bg-sides {
+  background:
+    radial-gradient(ellipse at 30% 70%, #D9F99D 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 30%, #BEF264 0%, transparent 50%),
+    linear-gradient(150deg, #F7FEE7 0%, #84CC16 100%);
+}
+.card-bg-drinks {
+  background:
+    radial-gradient(ellipse at 25% 75%, #BAE6FD 0%, transparent 50%),
+    radial-gradient(ellipse at 75% 25%, #7DD3FC 0%, transparent 55%),
+    linear-gradient(150deg, #F0F9FF 0%, #38BDF8 100%);
+}
+.card-bg-desserts {
+  background:
+    radial-gradient(ellipse at 25% 25%, #FBCFE8 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 75%, #F9A8D4 0%, transparent 55%),
+    linear-gradient(150deg, #FFF0F6 0%, #F472B6 100%);
+}
+
+/* ─── FLOATING LABEL INPUTS ─────────────────────────────
+   The label ascends when field is focused or filled.
+   More polished than static placeholders — signals premium UI.
+──────────────────────────────────────────────────────────── */
+
+.float-label         { position: relative; }
+
+.float-label input,
+.float-label textarea {
+  width: 100%;
+  padding: 1.4rem 1rem 0.5rem;
+  border: 1.5px solid #E2DBD0;
+  border-radius: 0.875rem;
+  background: #FDFCF8;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: #1A1814;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.float-label input:focus,
+.float-label textarea:focus {
+  border-color: #1C3829;
+  box-shadow: 0 0 0 3px rgba(28, 56, 41, 0.08);
+}
+.float-label input.error,
+.float-label textarea.error {
+  border-color: #C94040;
+  box-shadow: 0 0 0 3px rgba(201, 64, 64, 0.08);
+}
+.float-label label {
+  position: absolute;
+  left: 1rem;
+  top: 0.95rem;
+  color: #9E9890;
+  font-size: 0.9375rem;
+  pointer-events: none;
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.float-label input:focus       ~ label,
+.float-label input:not(:placeholder-shown) ~ label,
+.float-label textarea:focus    ~ label,
+.float-label textarea:not(:placeholder-shown) ~ label {
+  top: 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #1C3829;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ─── PROMO CODE INPUT ──────────────────────────────────── */
+.promo-success { border-color: #2D9B6E !important; box-shadow: 0 0 0 3px rgba(45, 155, 110, 0.1) !important; }
+.promo-error   { border-color: #C94040 !important; box-shadow: 0 0 0 3px rgba(201, 64, 64, 0.08) !important; }

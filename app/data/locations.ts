@@ -1,0 +1,48 @@
+import { BranchLocation } from '../types';
+
+export const locations: BranchLocation[] = [
+  {
+    id: 'loc-1',
+    name: 'Shoreditch',
+    address: '47 Shoreditch High Street',
+    postcode: 'E1 6JE',
+    phone: '020 7123 4567',
+    hours: 'Mon–Sun  11:00 – 23:00',
+    distance: '0.3 mi',
+    isOpen: true,
+    waitTime: '20–30 min',
+  },
+  {
+    id: 'loc-2',
+    name: 'Soho',
+    address: '12 Old Compton Street',
+    postcode: 'W1D 4TJ',
+    phone: '020 7234 5678',
+    hours: 'Mon–Sun  11:00 – 23:30',
+    distance: '1.8 mi',
+    isOpen: true,
+    waitTime: '25–35 min',
+  },
+  {
+    id: 'loc-3',
+    name: 'Canary Wharf',
+    address: '3 Bank Street, Level 2',
+    postcode: 'E14 5NX',
+    phone: '020 7345 6789',
+    hours: 'Mon–Fri  10:00 – 22:00  ·  Sat–Sun  11:00 – 22:00',
+    distance: '4.1 mi',
+    isOpen: false,
+    waitTime: '30–40 min',
+  },
+  {
+    id: 'loc-4',
+    name: 'King\'s Cross',
+    address: '88 Granary Square',
+    postcode: 'N1C 4BH',
+    phone: '020 7456 7890',
+    hours: 'Mon–Sun  11:00 – 22:30',
+    distance: '2.6 mi',
+    isOpen: true,
+    waitTime: '25–30 min',
+  },
+];
